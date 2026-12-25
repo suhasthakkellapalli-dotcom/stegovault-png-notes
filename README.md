@@ -2,6 +2,10 @@
 
 Encrypt a short message in your browser. Share the saved PNG unchanged and send the passphrase separately.
 
+## Try this feature
+
+Check the live UTF-8 byte count against the current image capacity. Clear fields removes the message and passphrase from the visible controls. It cannot erase saved PNGs or browser memory.
+
 ## Quick demonstration
 
 Enter a long test passphrase and a note, hide it, download the PNG, reload it and reveal the note.
@@ -54,4 +58,4 @@ node test.cjs
 
 The header is detectable and resizing can destroy the note. This educational prototype has no security audit. I would add interoperability tests across browsers.
 
-Recommended license is MIT. Review before adding a license. See [interview guide](INTERVIEW.md).
+See [interview guide](INTERVIEW.md).

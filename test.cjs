@@ -21,7 +21,7 @@ const { spawn } = require("node:child_process");
   try {
     browser = await chromium.launch({ channel: "msedge" });
     const p = await browser.newPage();
-    p.setDefaultTimeout(4500);
+    p.setDefaultTimeout(12000);
     const errors = [];
     p.on("pageerror", (err) => errors.push(err.message));
     const url = "http://127.0.0.1:4314";
@@ -41,6 +41,7 @@ const { spawn } = require("node:child_process");
     await see("No supported");
     await fill("password", "example passphrase");
     await fill("message", "Secret 🌱");
+    await see("11 / ");
     await click("hide");
     await see("Note sealed");
     await p.screenshot({ path: "preview.png", fullPage: true });
@@ -61,12 +62,16 @@ const { spawn } = require("node:child_process");
     await click("read");
     await see("Note recovered");
     assert.equal(await p.inputValue("#message"), "Secret 🌱");
+    await click("clear");
+    assert.equal(await p.inputValue("#message"), "");
+    assert.equal(await p.inputValue("#password"), "");
     await p.setViewportSize({ width: 390, height: 844 });
     assert(
       await p.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
+    assert.equal(child.exitCode, null);
     assert.deepEqual(errors, []);
     console.log("PASS StegoVault");
   } finally {

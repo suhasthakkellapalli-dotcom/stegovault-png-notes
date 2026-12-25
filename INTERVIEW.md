@@ -72,3 +72,8 @@ The header is detectable and resizing can destroy the note. This educational pro
 ### 15. What would you build next?
 
 I would add interoperability tests across browsers.
+
+
+## Release walkthrough
+
+Check the live UTF-8 byte count against the current image capacity. Clear fields removes the message and passphrase from the visible controls. It cannot erase saved PNGs or browser memory.

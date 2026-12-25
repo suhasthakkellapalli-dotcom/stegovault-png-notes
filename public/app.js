@@ -32,7 +32,18 @@ const canvas = $("art"),
   ctx = canvas.getContext("2d", { willReadFrequently: true });
 const encoder = new TextEncoder();
 const capacity = () => Math.floor((canvas.width * canvas.height * 3) / 8) - 52;
+function measure() {
+  $("usage").textContent =
+    encoder.encode($("message").value).length + " / " + capacity() + " bytes";
+}
+$("message").oninput = measure;
+bind("clear", () => {
+  $("message").value = "";
+  $("password").value = "";
+  measure();
+});
 function update() {
+  measure();
   $("capacity").textContent = capacity() + " bytes available · opaque PNG only";
   $("save").hidden = true;
 }
@@ -135,6 +146,7 @@ bind("hide", async () => {
   $("save").href = canvas.toDataURL();
   $("save").hidden = false;
   $("message").value = "";
+  measure();
   show("Note sealed. Save the PNG.");
 });
 bind("read", async () => {
@@ -161,6 +173,7 @@ bind("read", async () => {
       unpack(36 + length).slice(36),
     );
     $("message").value = new TextDecoder().decode(plain);
+    measure();
     show("Note recovered.");
   } catch {
     throw Error("Incorrect passphrase or modified image.");
