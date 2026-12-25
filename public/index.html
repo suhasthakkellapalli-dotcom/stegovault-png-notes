@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>StegoVault</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <b>StegoVault</b><small>LOCAL WORKSPACE &nbsp; / &nbsp; STEGOVAULT</small>
+    </header>
+    <h1>Hide a note in a PNG</h1>
+    <p>
+      Encrypt a short message in your browser. Share the saved PNG unchanged and
+      send the passphrase separately.
+    </p>
+    <output id="status" role="alert"></output>
+    <div class="grid">
+      <section>
+        <h2>01 · Cover image</h2>
+        <label
+          >Choose a PNG, or use the example<input
+            type="file"
+            accept="image/png"
+            id="file"
+        /></label>
+        <p></p>
+        <canvas width="640" height="400" id="art"></canvas
+        ><small id="capacity"></small>
+      </section>
+      <section>
+        <h2>02 · Private note</h2>
+        <label
+          >Passphrase (12+ characters)<input
+            type="password"
+            id="password"
+            autocomplete="off" /></label
+        ><label
+          >Message<textarea
+            id="message"
+            maxlength="4000"
+            placeholder="Enter a note to hide or leave blank to reveal"
+          ></textarea>
+        </label>
+        <div class="row">
+          <button id="hide">Hide note</button
+          ><button id="read" class="light">Reveal note</button>
+        </div>
+        <p></p>
+        <a hidden class="button" download="sealed.png" id="save"
+          >Download PNG</a
+        >
+      </section>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</html>
